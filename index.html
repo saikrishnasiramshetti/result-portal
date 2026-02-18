@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result Portal - Nizam College</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+        }
+        .box{
+            width:400px;
+            margin:150px auto;
+            background:white;
+            padding:30px;
+            text-align:center;
+            border:2px solid black;
+        }
+        input{
+            width:90%;
+            padding:10px;
+            margin:10px;
+            font-size:16px;
+        }
+        button{
+            padding:10px 20px;
+            font-size:16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>NIZAM COLLEGE (AUTONOMOUS)</h2>
+    <h3>Result Portal</h3>
+
+    <input type="text" id="name" placeholder="Enter Full Name"><br>
+    <input type="text" id="hall" placeholder="Enter Hall Ticket Number"><br>
+
+    <button onclick="goToResult()">View Result</button>
+</div>
+
+<script>
+function goToResult(){
+    let name = document.getElementById("name").value;
+    let hall = document.getElementById("hall").value;
+
+    if(name=="" || hall==""){
+        alert("Please Enter All Details");
+        return;
+    }
+
+    // Store in localStorage
+    localStorage.setItem("studentName", name);
+    localStorage.setItem("hallTicket", hall);
+
+    // Go to result page
+    window.location.href = "result.html";
+}
+</script>
+
+</body>
+</html>

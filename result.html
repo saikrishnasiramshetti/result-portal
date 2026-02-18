@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result Sheet</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+        }
+        .container{
+            width:850px;
+            margin:30px auto;
+            background:white;
+            padding:20px;
+            border:2px solid black;
+        }
+        h2{
+            text-align:center;
+            margin:5px;
+        }
+        .details{
+            margin-top:20px;
+            line-height:28px;
+            font-size:16px;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+        table, th, td{
+            border:1px solid black;
+        }
+        th, td{
+            padding:8px;
+            text-align:center;
+        }
+        .footer{
+            margin-top:20px;
+            font-size:12px;
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>B.Sc. (MCHCS) - V</h2>
+<h2>NIZAM COLLEGE (AUTONOMOUS)</h2>
+<h2>Result Sheet</h2>
+
+<div class="details">
+<b>Hallticket No :</b> <span id="hall"></span>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<b>Student Name :</b> <span id="name"></span><br>
+
+<b>Result :</b> PASS
+&nbsp;&nbsp;&nbsp;&nbsp;
+<b>SGPA :</b> <span id="sgpa"></span>
+</div>
+
+<table>
+<tr>
+    <th>Subject</th>
+    <th>Result</th>
+    <th>Grade</th>
+</tr>
+<tbody id="tableBody"></tbody>
+</table>
+
+<div class="footer">
+
+</div>
+
+</div>
+
+<script>
+
+// Get stored data
+let name = localStorage.getItem("studentName");
+let hall = localStorage.getItem("hallTicket");
+
+document.getElementById("name").innerText = name;
+document.getElementById("hall").innerText = hall;
+
+// Subjects
+let subjects = [
+"ENGLISH-V",
+"TELUGU-V",
+"MATHEMATICS V (LINEAR ALGEBRA)",
+"COMPUTER HARDWARE V (VHDL)",
+"COMPUTER HARDWARE V (VHDL) PR.",
+"COMPUTER SCIENCE V (JAVA PROGRAMMING)",
+"COMPUTER SCIENCE V (JAVA PROGRAMMING) PR.",
+"GOOD GOVERNANCE (GE)"
+];
+
+// Grade points
+let gradeData = {
+    "A+": 10,
+    "A": 9,
+    "B+": 8,
+    "B": 7,
+    "C": 6
+};
+
+let grades = Object.keys(gradeData);
+let totalPoints = 0;
+
+// Generate PASS results only
+subjects.forEach(function(sub){
+
+    let grade = grades[Math.floor(Math.random()*grades.length)];
+    totalPoints += gradeData[grade];
+
+    document.getElementById("tableBody").innerHTML += `
+        <tr>
+            <td>${sub}</td>
+            <td>PASS</td>
+            <td>${grade}</td>
+        </tr>
+    `;
+});
+
+// Calculate SGPA
+let sgpa = (totalPoints / subjects.length).toFixed(2);
+document.getElementById("sgpa").innerText = sgpa;
+
+</script>
+
+</body>
+</html>
